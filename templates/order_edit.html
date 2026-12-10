@@ -2,33 +2,45 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>注文編集</title>
+    <title>筋トレ記録編集</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>注文を編集</h1>
+    <h1>筋トレ記録の編集</h1>
+
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('order.list') }}">注文一覧</a></li>
-        <li>注文の編集</li>
+        <li><a href="{{ url_for('order.list') }}">筋トレ記録一覧</a></li>
+        <li>筋トレ記録の編集</li>
     </ul>
 
     <form action="{{ url_for('order.edit', order_id=order.id) }}" method="post">
-        <label>ユーザー: 
-            <select name="user_id" required>
-                {% for user in users %}
-                    <option value="{{ user.id }}" {% if order.user.id == user.id %}selected{% endif %}>{{ user.name }}</option>
-                {% endfor %}
-            </select>
-        </label><br>
-        <label>製品: 
+
+        <label>トレーニング部位：
             <select name="product_id" required>
                 {% for product in products %}
-                    <option value="{{ product.id }}" {% if order.product.id == product.id %}selected{% endif %}>{{ product.name }}</option>
+                <option value="{{ product.id }}"
+                    {% if order.product.id == product.id %}selected{% endif %}>
+                    {{ product.name }}
+                </option>
                 {% endfor %}
             </select>
         </label><br>
+
+        <label>トレーニング時間：
+            <select name="duration" required>
+                {% for hour in range(0,10) %}
+                <option value="{{ hour }}"
+                    {% if order.duration == hour %}selected{% endif %}>
+                    {{ hour }}時間
+                </option>
+                {% endfor %}
+            </select>
+        </label><br>
+
         <button type="submit">保存</button>
+        <a href="{{ url_for('order.list') }}">戻る</a>
+
     </form>
 </body>
 </html>
