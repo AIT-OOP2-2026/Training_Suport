@@ -29,7 +29,7 @@
 
         <label>トレーニング時間：
             <select name="duration" required>
-                {% for hour in range(0,10) %}
+                {% for hour in range(0,11) %}
                 <option value="{{ hour }}"
                     {% if order.duration == hour %}selected{% endif %}>
                     {{ hour }}時間
