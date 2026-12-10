@@ -2,15 +2,15 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>注文管理システム</title>
+    <title>トレーニング時間管理アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>注文管理システム</h1>
+    <h1>トレーニング時間管理アプリ</h1>
     <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('product.list') }}">製品</a></li>
-      <li><a href="{{ url_for('order.list') }}">注文</a></li>
+      <li><a href="{{ url_for('body_part.list') }}">部位</a></li>
+      <li><a href="{{ url_for('duration.list') }}">トレーニング時間</a></li>
+      <li><a href="{{ url_for('training.list') }}">トレーニング記録</a></li>
     </ul>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>部位追加</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>新しい部位を追加</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('body_part.list') }}">部位一覧</a></li>
+        <li>部位登録</li>
+    </ul>
+
+    <form action="{{ url_for('body_part.add') }}" method="post">
+        <label>部位名:
+            <select name="name" required>
+                <option value="胸">胸</option>
+                <option value="背中">背中</option>
+                <option value="肩">肩</option>
+                <option value="腕">腕</option>
+                <option value="脚">脚</option>
+                <option value="腹">腹</option>
+                <option value="ランニング">ランニング</option>
+            </select>
+        </label><br>
+        <button type="submit">追加</button>
+    </form>
+</body>
+</html>
