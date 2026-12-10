@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <title>ユーザー編集</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
+
 <body>
     <h1>ユーザーを編集</h1>
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('user.list') }}">ユーザー一覧</a></li>
+        <li><a href="{{ url_for('user.list') }}">ユーザー</a></li>
         <li>ユーザー編集</li>
     </ul>
 
@@ -19,4 +21,5 @@
         <button type="submit">保存</button>
     </form>
 </body>
+
 </html>
