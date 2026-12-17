@@ -37,25 +37,27 @@ def calendar_events():
 @training_bp.route('/add', methods=['GET', 'POST'])
 def add():
     if request.method == 'POST':
-        body_part_id = request.form['body_part_id']
-        duration_id = request.form['duration_id']
-        training_date = datetime.now()
+        body_part_name = request.form['body_part_name']
+        hours = int(request.form['hours'])
+
+        body_part, _ = BodyPart.get_or_create(name=body_part_name)
+        duration, _ = Duration.get_or_create(hours=hours)
 
         Training.create(
-            body_part=body_part_id,
-            duration=duration_id,
-            training_date=training_date
+            body_part=body_part,
+            duration=duration,
+            training_date=datetime.now()
         )
 
         return redirect(url_for('training.list'))
 
-    body_parts = BodyPart.select()
-    durations = Duration.select()
+    body_parts = [part.name for part in BodyPart.select()]
+    hours_list = range(1, 11)
 
     return render_template(
         'training_add.html',
         body_parts=body_parts,
-        durations=durations
+        hours_list=hours_list
     )
 
 
@@ -68,18 +70,24 @@ def edit(training_id):
         return redirect(url_for('training.list'))
 
     if request.method == 'POST':
-        training.body_part = request.form['body_part_id']
-        training.duration = request.form['duration_id']
+        body_part_name = request.form['body_part_name']
+        hours = int(request.form['hours'])
+
+        body_part, _ = BodyPart.get_or_create(name=body_part_name)
+        duration, _ = Duration.get_or_create(hours=hours)
+
+        training.body_part = body_part
+        training.duration = duration
         training.save()
 
         return redirect(url_for('training.list'))
 
-    body_parts = BodyPart.select()
-    durations = Duration.select()
+    body_parts = [part.name for part in BodyPart.select()]
+    hours_list = range(1, 11)
 
     return render_template(
         'training_edit.html',
         training=training,
         body_parts=body_parts,
-        durations=durations
+        hours_list=hours_list
     )
