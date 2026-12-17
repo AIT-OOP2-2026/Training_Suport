@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>トレーニング記録編集</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>トレーニング記録編集</h1>
+
+    <a href="{{ url_for('training.list') }}">一覧に戻る</a>
+
+    <form method="post">
+
+        <p>
+            <label>日付：</label>
+            <input type="date" name="training_date"
+                   value="{{ training.training_date.strftime('%Y-%m-%d') }}"
+                   required>
+        </p>
+
+        <p>
+            <label>トレーニング部位：</label>
+            <select name="body_part_name" required>
+                {% for part in body_parts %}
+                <option value="{{ part }}"
+                    {% if part == training.body_part.name %}selected{% endif %}>
+                    {{ part }}
+                </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label>時間：</label>
+            <select name="hours" required>
+                {% for hour in hours_list %}
+                <option value="{{ hour }}"
+                    {% if hour == training.duration.hours %}selected{% endif %}>
+                    {{ hour }}時間
+                </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <button type="submit">保存</button>
+
+    </form>
+</body>
+</html>
