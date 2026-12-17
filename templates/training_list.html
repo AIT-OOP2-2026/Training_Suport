@@ -21,6 +21,7 @@
                 <th>日付</th>
                 <th>トレーニング部位</th>
                 <th>時間</th>
+                <th>操作</th>
             </tr>
         </thead>
         <tbody>
@@ -29,10 +30,13 @@
                 <td>{{ training.training_date.strftime('%Y-%m-%d') }}</td>
                 <td>{{ training.body_part.name }}</td>
                 <td>{{ training.duration.hours }}時間</td>
+                <td>
+    <a href="{{ url_for('training.edit', training_id=training.id) }}">編集</a>
+</td>
             </tr>
             {% else %}
             <tr>
-                <td colspan="3">トレーニング記録はありません。</td>
+                <td colspan="4">トレーニング記録はありません。</td>
             </tr>
             {% endfor %}
         </tbody>
