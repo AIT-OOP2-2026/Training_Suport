@@ -4,9 +4,9 @@ from datetime import datetime
 
 training_bp = Blueprint('training', __name__, url_prefix='/trainings')
 
+
 BODY_PARTS = ['胸', '背中', '肩', '腕', '脚', '腹', 'ランニング']
 HOURS_LIST = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-
 
 # トレーニング記録一覧
 @training_bp.route('/')
@@ -18,14 +18,12 @@ def list():
         items=trainings
     )
 
-
 # トレーニング記録追加
 @training_bp.route('/add', methods=['GET', 'POST'])
 def add():
     if request.method == 'POST':
         body_part_name = request.form['body_part_name']
         hours = int(request.form['hours'])
-        training_date = datetime.now()
 
         body_part, _ = BodyPart.get_or_create(name=body_part_name)
         duration, _ = Duration.get_or_create(hours=hours)
@@ -33,7 +31,7 @@ def add():
         Training.create(
             body_part=body_part,
             duration=duration,
-            training_date=training_date
+            training_date=datetime.now()
         )
 
         return redirect(url_for('training.list'))
@@ -51,7 +49,7 @@ def edit(training_id):
     training = Training.get_or_none(Training.id == training_id)
 
     if not training:
-        return redirect(url_for('training.list'))
+
 
     if request.method == 'POST':
         body_part_name = request.form.get('body_part_name')
@@ -79,6 +77,7 @@ def edit(training_id):
     return render_template(
         'training_edit.html',
         training=training,
+
         body_parts=BODY_PARTS,
         hours_list=HOURS_LIST
     )
