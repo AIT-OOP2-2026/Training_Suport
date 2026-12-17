@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>データ一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('duration.list') }}">時間一覧</a></li>
+    </ul>
+
+    <a href="{{ url_for('duration.add') }}">新規時間追加</a>
+    <table>
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+                <th>時間</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for duration in items %}
+            <tr>
+                <td><a href="{{ url_for('duration.edit', duration_id=duration.id) }}">編集</a></td>
+                <td>{{ duration.hours }}時間</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
