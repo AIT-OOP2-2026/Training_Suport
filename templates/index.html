@@ -92,8 +92,8 @@
                     right: ''
                 },
 
-                // データベースの記録をカレンダーに表示
-                events: "{{ url_for('training.calendar_events') }}",
+                // calendar.pyからデータを取得
+                events: "{{ url_for('calendar.calendar_events') }}",
 
                 // 日付をクリックしたとき
                 dateClick: function(info) {

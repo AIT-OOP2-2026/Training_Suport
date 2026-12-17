@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for
 from models import Training, BodyPart, Duration
 from datetime import datetime
 
@@ -14,23 +14,6 @@ def list():
         title='トレーニング記録一覧',
         items=trainings
     )
-
-
-# カレンダー用データ取得
-@training_bp.route('/calendar-events')
-def calendar_events():
-    trainings = Training.select()
-
-    events = []
-
-    for training in trainings:
-        events.append({
-            'title': f'{training.body_part.name} {training.duration.hours}時間',
-            'start': training.training_date.strftime('%Y-%m-%d'),
-            'allDay': True
-        })
-
-    return jsonify(events)
 
 
 # トレーニング記録追加
