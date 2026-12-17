@@ -7,7 +7,12 @@ training_bp = Blueprint('training', __name__, url_prefix='/trainings')
 BODY_PARTS = ['胸', '背中', '肩', '腕', '脚', '腹', 'ランニング']
 HOURS_LIST = [1, 2, 3, 4, 5, 6, 7, 8]
 
+@training_bp.route('/')
+def list():
+    trainings = Training.select()
+    return render_template('training_list.html', title='トレーニング記録一覧', items=trainings)
 @training_bp.route('/add', methods=['GET', 'POST'])
+
 def add():
     if request.method == 'POST':
         body_part_name = request.form['body_part_name']
@@ -23,6 +28,6 @@ def add():
             duration=duration,
             training_date=training_date
         )
-        return redirect(url_for('training.list'))
+        return redirect(url_for('training_list'))
     
     return render_template('training_add.html', body_parts=BODY_PARTS, hours_list=HOURS_LIST)
