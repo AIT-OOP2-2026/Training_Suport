@@ -6,25 +6,41 @@
     <title>トレーニング時間管理アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
     <style>
+        body {
+            display: block;
+            max-width: none;
+            margin: 0;
+            padding: 20px 24px;
+            box-sizing: border-box;
+        }
         .home-layout {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             justify-content: space-between;
             align-items: flex-start;
             gap: 28px;
-            max-width: 1000px;
+            width: 100%;
+            max-width: none;
+            box-sizing: border-box;
         }
         .home-menu {
-            flex: 1 1 280px;
+            flex: 1 1 auto;
             min-width: 240px;
+            margin-top: 0;
+        }
+        .home-menu h1 {
+            margin-top: 0;
         }
         .st-card,
         .st-card * {
             box-sizing: border-box;
         }
         .st-card {
-            flex: 1 1 420px;
+            flex: 0 1 480px;
             max-width: 480px;
+            min-width: 320px;
+            margin-top: 0;
+            margin-left: auto;
             background: #ffffff;
             border: 1px solid #e5e5ea;
             border-radius: 16px;
@@ -220,15 +236,14 @@
 </head>
 
 <body>
-
     <div class="home-layout">
-        <!-- <div class="home-menu">
-            
+        <div class="home-menu">
+            <h1>トレーニング時間管理アプリ</h1>
             <ul>
                 <li><a href="{{ url_for('training.add') }}">トレーニングを記録する（部位・時間入力）</a></li>
                 <li><a href="{{ url_for('training.list') }}">トレーニング記録一覧</a></li>
             </ul>
-        </div> -->
+        </div>
 
         <aside class="st-card">
             <div class="st-segment">
@@ -261,7 +276,7 @@
                     <span class="st-day-value">{% if day.hours > 0 %}{{ day.hours }}h{% endif %}</span>
                     <div class="st-day-bar-wrap">
                         <div class="st-day-bar {% if day.hours == 0 %}empty{% endif %} {% if day.is_today and day.hours > 0 %}today{% endif %}"
-     data-height="{{ day.height_pct }}"></div>
+                             data-height="{{ day.height_pct }}"></div>
                     </div>
                     <span class="st-day-label {% if day.is_today %}today{% endif %}">{{ day.label }}</span>
                 </a>
@@ -283,6 +298,7 @@
                     </div>
                     <div class="st-bar-track">
                         <div class="st-bar-fill" data-width="{{ item.width_pct }}" data-color="{{ item.color }}"></div>
+                    </div>
                 </div>
                 {% endfor %}
             </div>
@@ -291,6 +307,7 @@
             {% endif %}
         </aside>
     </div>
+
     <script>
         document.querySelectorAll('.st-day-bar[data-height]').forEach((el) => {
             el.style.height = `${el.dataset.height}%`;
@@ -302,14 +319,6 @@
             }
         });
     </script>
-</body>
-
-    <h1>トレーニング時間管理アプリ</h1>
-    <ul>
-        <li><a href="{{ url_for('training.add') }}">トレーニングを記録する（部位・時間入力）</a></li>
-        <li><a href="{{ url_for('training.list') }}">トレーニング記録一覧</a></li>
-    </ul>
-
 </body>
 
 </html>
