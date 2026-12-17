@@ -14,11 +14,12 @@ def initialize_database():
     db.connect()
     db.create_tables(MODELS, safe=True)
 
-    columns = [column.name for column in db.get_columns('order')]
+    if 'order' in db.get_tables():
+        columns = [column.name for column in db.get_columns('order')]
 
-    if 'duration' not in columns:
-        db.execute_sql(
-            'ALTER TABLE "order" ADD COLUMN duration INTEGER NOT NULL DEFAULT 0'
-        )
+        if 'duration' not in columns:
+            db.execute_sql(
+                'ALTER TABLE "order" ADD COLUMN duration INTEGER NOT NULL DEFAULT 0'
+            )
 
     db.close()
