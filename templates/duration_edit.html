@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>時間編集</title>
+</head>
+<body>
+    <h1>時間編集</h1>
+
+    <form method="POST">
+        <label>トレーニング時間：</label>
+
+        <select name="hours">
+            {% for i in range(11) %}
+            <option value="{{ i }}"
+                {% if duration.hours|int == i %}selected{% endif %}>
+                {{ i }}時間
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">保存</button>
+    </form>
+
+    <a href="{{ url_for('duration.list') }}">戻る</a>
+</body>
+</html>
