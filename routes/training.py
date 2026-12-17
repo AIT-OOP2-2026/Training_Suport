@@ -82,3 +82,12 @@ def edit(training_id):
         body_parts=BODY_PARTS,
         hours_list=HOURS_LIST
     )
+
+@training_bp.route('/delete/<int:training_id>', methods=['POST'])
+def delete(training_id):
+    training = Training.get_or_none(Training.id == training_id)
+
+    if training:
+        training.delete_instance()
+
+    return redirect(url_for('training.list'))
