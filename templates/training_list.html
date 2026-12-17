@@ -3,34 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>トレーニング記録一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>トレーニング記録一覧</h1>
+    <h1>{{ title }}</h1>
 
-    <table border="1">
-        <tr>
-            <th>日付</th>
-            <th>トレーニング部位</th>
-            <th>時間</th>
-        </tr>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li>トレーニング記録一覧</li>
+    </ul>
 
-        <tr>
-            <td>2026-12-10</td>
-            <td>胸</td>
-            <td>2時間</td>
-        </tr>
+    <a href="{{ url_for('training.add') }}">新しいトレーニングを追加</a>
 
-        <tr>
-            <td>2026-12-11</td>
-            <td>背中</td>
-            <td>1時間</td>
-        </tr>
-
-        <tr>
-            <td>2026-12-12</td>
-            <td>脚</td>
-            <td>0時間</td>
-        </tr>
+    <table>
+        <thead>
+            <tr>
+                <th>日付</th>
+                <th>トレーニング部位</th>
+                <th>時間</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for training in items %}
+            <tr>
+                <td>{{ training.training_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ training.body_part.name }}</td>
+                <td>{{ training.duration.hours }}時間</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">トレーニング記録はありません。</td>
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
 </body>
 </html>
