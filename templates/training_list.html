@@ -30,8 +30,17 @@
                 <td>{{ training.training_date.strftime('%Y-%m-%d') }}</td>
                 <td>{{ training.body_part.name }}</td>
                 <td>{{ training.duration.hours }}時間</td>
-                <td>
+              <td>
     <a href="{{ url_for('training.edit', training_id=training.id) }}">編集</a>
+
+    <form action="{{ url_for('training.delete', training_id=training.id) }}"
+          method="post"
+          style="display: inline;"
+          onsubmit="return confirm('本当に削除しますか？');">
+
+        <button type="submit" style="color: red;">削除</button>
+
+    </form>
 </td>
             </tr>
             {% else %}
