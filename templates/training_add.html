@@ -15,16 +15,16 @@
     
     <form action="{{ url_for('training.add') }}" method="post">
         <label>部位: 
-            <select name="body_part_id" required>
-                {% for body_part in body_parts %}
-                    <option value="{{ body_part.id }}">{{ body_part.name }}</option>
+            <select name="body_part_name" required>
+                {% for part in body_parts %}
+                    <option value="{{ part }}">{{ part }}</option>
                 {% endfor %}
             </select>
         </label><br>
         <label>時間: 
-            <select name="duration_id" required>
-                {% for duration in durations %}
-                    <option value="{{ duration.id }}">{{ duration.hours }}時間</option>
+            <select name="hours" required>
+                {% for h in hours_list %}
+                    <option value="{{ h }}">{{ h }}時間</option>
                 {% endfor %}
             </select>
         </label><br>
