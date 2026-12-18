@@ -4,7 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <title>トレーニング時間管理アプリ</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+
+    <!-- FullCalendar CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/skeleton.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/theme.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/palette.css" rel="stylesheet">
+
+    <!-- FullCalendar JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/locales/ja/global.js"></script>
+
     <style>
         body {
             display: block;
@@ -13,6 +25,38 @@
             padding: 20px 24px;
             box-sizing: border-box;
         }
+        .menu {
+            margin: 20px 30px;
+        }
+
+        .menu a {
+            margin-right: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            margin: 30px 0;
+            padding-left: 30px;
+            box-sizing: border-box;
+        }
+
+        #calendar {
+            width: 650px;
+            max-width: 65%;
+        }
+
+        @media (max-width: 750px) {
+            .main-container {
+                padding: 10px;
+            }
+
+            #calendar {
+                width: 100%;
+                max-width: 100%;
+            }
+
         .home-layout {
             display: flex;
             flex-wrap: nowrap;
@@ -319,6 +363,55 @@
             }
         });
     </script>
-</body>
 
+</html>
+    <!-- メニュー -->
+    <div class="menu">
+        <a href="{{ url_for('training.add') }}">
+            トレーニングを記録する（部位・時間入力）
+        </a>
+
+        <a href="{{ url_for('training.list') }}">
+            トレーニング記録一覧
+        </a>
+    </div>
+
+    <!-- カレンダー -->
+    <div class="main-container">
+        <div id="calendar"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const calendarEl = document.getElementById('calendar');
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'ja',
+                timeZone: 'Asia/Tokyo',
+
+                fixedWeekCount: false,
+                showNonCurrentDates: false,
+
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: ''
+                },
+
+                // calendar.pyからデータを取得
+                events: "{{ url_for('calendar.calendar_events') }}",
+
+                // 日付をクリックしたとき
+                dateClick: function(info) {
+                    alert(info.dateStr + ' が選択されました');
+                }
+            });
+
+            calendar.render();
+        });
+    </script>
+
+</body>
 </html>
