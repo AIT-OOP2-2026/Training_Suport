@@ -25,6 +25,7 @@
             padding: 20px 24px;
             box-sizing: border-box;
         }
+
         .menu {
             margin: 20px 30px;
         }
@@ -56,6 +57,9 @@
                 width: 100%;
                 max-width: 100%;
             }
+        }
+
+        /* ← 追加：メディアクエリを閉じる */
 
         .home-layout {
             display: flex;
@@ -67,18 +71,28 @@
             max-width: none;
             box-sizing: border-box;
         }
+
+        @media (max-width: 900px) {
+            .home-layout {
+                flex-wrap: wrap;
+            }
+        }
+
         .home-menu {
             flex: 1 1 auto;
             min-width: 240px;
             margin-top: 0;
         }
+
         .home-menu h1 {
             margin-top: 0;
         }
+
         .st-card,
         .st-card * {
             box-sizing: border-box;
         }
+
         .st-card {
             flex: 0 1 480px;
             max-width: 480px;
@@ -93,6 +107,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
             color: #1c1c1e;
         }
+
         .st-segment {
             display: flex;
             background: #e9e9ee;
@@ -100,6 +115,7 @@
             padding: 3px;
             margin-bottom: 14px;
         }
+
         .st-segment a {
             flex: 1;
             text-align: center;
@@ -110,11 +126,13 @@
             color: #3a3a3c;
             text-decoration: none;
         }
+
         .st-segment a.active {
             background: #ffffff;
             color: #1c1c1e;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
         }
+
         .st-date-nav {
             display: flex;
             align-items: center;
@@ -122,6 +140,7 @@
             margin-bottom: 16px;
             gap: 8px;
         }
+
         .st-nav-btn {
             display: inline-flex;
             align-items: center;
@@ -135,6 +154,7 @@
             font-size: 18px;
             line-height: 1;
         }
+
         .st-nav-center {
             display: flex;
             align-items: center;
@@ -142,6 +162,7 @@
             font-size: 14px;
             font-weight: 600;
         }
+
         .st-today-link {
             font-size: 11px;
             color: #007aff;
@@ -150,22 +171,26 @@
             border-radius: 999px;
             text-decoration: none;
         }
+
         .st-summary-label {
             font-size: 12px;
             color: #8e8e93;
             margin-bottom: 2px;
         }
+
         .st-summary-value {
             font-size: 28px;
             font-weight: 700;
             margin-bottom: 18px;
         }
+
         .st-summary-unit {
             font-size: 15px;
             font-weight: 600;
             color: #3a3a3c;
             margin-left: 2px;
         }
+
         .st-week-chart {
             display: flex;
             align-items: flex-end;
@@ -173,6 +198,7 @@
             margin-bottom: 20px;
             padding-bottom: 4px;
         }
+
         .st-day-col {
             flex: 1;
             display: flex;
@@ -181,6 +207,7 @@
             text-decoration: none;
             color: inherit;
         }
+
         .st-day-value {
             font-size: 11px;
             color: #8e8e93;
@@ -188,6 +215,7 @@
             line-height: 16px;
             margin-bottom: 4px;
         }
+
         .st-day-bar-wrap {
             width: 100%;
             height: 90px;
@@ -196,40 +224,56 @@
             justify-content: center;
             border-bottom: 1px solid #e5e5ea;
         }
+
         .st-day-bar {
             width: 60%;
             max-width: 28px;
             border-radius: 6px 6px 0 0;
             background: #007aff;
             min-height: 6px;
+            display: flex;
+            /* 追加：積み上げ用 */
+            flex-direction: column-reverse;
+            overflow: hidden;
         }
+
         .st-day-bar.empty {
             min-height: 2px;
             background: #e5e5ea;
         }
-        .st-day-bar.today {
+
+        .st-day-bar.today:not(.has-segments) {
             background: #34c759;
         }
+
+        .st-day-seg {
+            width: 100%;
+        }
+
         .st-day-label {
             font-size: 12px;
             color: #8e8e93;
             margin-top: 6px;
         }
+
         .st-day-label.today {
             color: #1c1c1e;
             font-weight: 700;
         }
+
         .st-section-title {
             font-size: 13px;
             font-weight: 600;
             color: #8e8e93;
             margin-bottom: 12px;
         }
+
         .st-part-list {
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
+
         .st-row-header {
             display: flex;
             justify-content: space-between;
@@ -237,12 +281,14 @@
             margin-bottom: 6px;
             font-size: 14px;
         }
+
         .st-row-name {
             display: flex;
             align-items: center;
             gap: 8px;
             font-weight: 600;
         }
+
         .st-rank {
             display: inline-flex;
             align-items: center;
@@ -255,10 +301,12 @@
             font-size: 12px;
             font-weight: 700;
         }
+
         .st-row-hours {
             font-weight: 600;
             color: #3a3a3c;
         }
+
         .st-bar-track {
             width: 100%;
             height: 10px;
@@ -266,10 +314,12 @@
             border-radius: 999px;
             overflow: hidden;
         }
+
         .st-bar-fill {
             height: 100%;
             border-radius: 999px;
         }
+
         .st-empty {
             text-align: center;
             color: #8e8e93;
@@ -292,22 +342,24 @@
         <aside class="st-card">
             <div class="st-segment">
                 <a href="{{ url_for('index', period='day', date=selected_date_str) }}"
-                   class="{% if period == 'day' %}active{% endif %}">1日</a>
+                    class="{% if period == 'day' %}active{% endif %}">1日</a>
                 <a href="{{ url_for('index', period='week', date=selected_date_str) }}"
-                   class="{% if period == 'week' %}active{% endif %}">1週間</a>
+                    class="{% if period == 'week' %}active{% endif %}">1週間</a>
             </div>
 
             <div class="st-date-nav">
-                <a class="st-nav-btn" href="{{ url_for('index', period=period, date=prev_date) }}" aria-label="前の期間">‹</a>
+                <a class="st-nav-btn" href="{{ url_for('index', period=period, date=prev_date) }}"
+                    aria-label="前の期間">‹</a>
                 <div class="st-nav-center">
                     <span>{{ period_label }}</span>
                     {% if not is_current %}
-                        <a class="st-today-link" href="{{ url_for('index', period=period) }}">
-                            {{ '今日へ' if period == 'day' else '今週へ' }}
-                        </a>
+                    <a class="st-today-link" href="{{ url_for('index', period=period) }}">
+                        {{ '今日へ' if period == 'day' else '今週へ' }}
+                    </a>
                     {% endif %}
                 </div>
-                <a class="st-nav-btn" href="{{ url_for('index', period=period, date=next_date) }}" aria-label="次の期間">›</a>
+                <a class="st-nav-btn" href="{{ url_for('index', period=period, date=next_date) }}"
+                    aria-label="次の期間">›</a>
             </div>
 
             <div class="st-summary-label">トレーニング時間</div>
@@ -319,8 +371,17 @@
                 <a class="st-day-col" href="{{ url_for('index', period='day', date=day.date_str) }}">
                     <span class="st-day-value">{% if day.hours > 0 %}{{ day.hours }}h{% endif %}</span>
                     <div class="st-day-bar-wrap">
-                        <div class="st-day-bar {% if day.hours == 0 %}empty{% endif %} {% if day.is_today and day.hours > 0 %}today{% endif %}"
-                             data-height="{{ day.height_pct }}"></div>
+                        <div class="st-day-bar {% if day.hours == 0 %}empty{% endif %} {% if day.is_today and day.hours > 0 %}today{% endif %} {% if day.segments %}has-segments{% endif %}"
+                            data-height="{{ day.height_pct }}">
+                            {% if day.segments %}
+                            {% for seg in day.segments %}
+                            {% if seg.hours > 0 %}
+                            <span class="st-day-seg" data-seg-height="{{ seg.height_pct }}"
+                                data-seg-color="{{ seg.color }}"></span>
+                            {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                        </div>
                     </div>
                     <span class="st-day-label {% if day.is_today %}today{% endif %}">{{ day.label }}</span>
                 </a>
@@ -352,9 +413,23 @@
         </aside>
     </div>
 
+    <!-- カレンダー -->
+    <div class="main-container">
+        <div id="calendar"></div>
+    </div>
+
     <script>
         document.querySelectorAll('.st-day-bar[data-height]').forEach((el) => {
             el.style.height = `${el.dataset.height}%`;
+        });
+        document.querySelectorAll('.st-day-seg[data-seg-height]').forEach((el) => {
+            const parentHeight = parseFloat(el.parentElement.dataset.height) || 0;
+            const segHeight = parseFloat(el.dataset.segHeight) || 0;
+            const sharePct = parentHeight > 0 ? (segHeight / parentHeight) * 100 : 0;
+            el.style.height = `${sharePct}%`;
+            if (el.dataset.segColor) {
+                el.style.backgroundColor = el.dataset.segColor;
+            }
         });
         document.querySelectorAll('.st-bar-fill[data-width]').forEach((el) => {
             el.style.width = `${el.dataset.width}%`;
@@ -362,56 +437,28 @@
                 el.style.backgroundColor = el.dataset.color;
             }
         });
-    </script>
 
-</html>
-    <!-- メニュー -->
-    <div class="menu">
-        <a href="{{ url_for('training.add') }}">
-            トレーニングを記録する（部位・時間入力）
-        </a>
-
-        <a href="{{ url_for('training.list') }}">
-            トレーニング記録一覧
-        </a>
-    </div>
-
-    <!-- カレンダー -->
-    <div class="main-container">
-        <div id="calendar"></div>
-    </div>
-
-    <script>
         document.addEventListener('DOMContentLoaded', function () {
-
             const calendarEl = document.getElementById('calendar');
-
             const calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
                 locale: 'ja',
                 timeZone: 'Asia/Tokyo',
-
                 fixedWeekCount: false,
                 showNonCurrentDates: false,
-
                 headerToolbar: {
                     left: 'prev,next today',
                     center: 'title',
                     right: ''
                 },
-
-                // calendar.pyからデータを取得
                 events: "{{ url_for('calendar.calendar_events') }}",
-
-                // 日付をクリックしたとき
-                dateClick: function(info) {
+                dateClick: function (info) {
                     alert(info.dateStr + ' が選択されました');
                 }
             });
-
             calendar.render();
         });
     </script>
-
 </body>
+
 </html>

@@ -49,7 +49,7 @@ def edit(training_id):
     training = Training.get_or_none(Training.id == training_id)
 
     if not training:
-
+        return 'トレーニング記録が見つかりません', 404
 
     if request.method == 'POST':
         body_part_name = request.form.get('body_part_name')
@@ -77,8 +77,6 @@ def edit(training_id):
     return render_template(
         'training_edit.html',
         training=training,
-
         body_parts=BODY_PARTS,
         hours_list=HOURS_LIST
     )
-
